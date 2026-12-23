@@ -1,4 +1,22 @@
-# LawNGood — AI 법률 뉴스 분석 시스템
+# LawNGood — AI 법률 뉴스 분석 시스템 / Legal news analytics
+
+[이기진 · Kijin Lee](https://github.com/ken-do-it) · [한국어 포트폴리오](https://kenjustdoit.com/#/project/lawnews) · [English portfolio](https://kenjustdoit.com/en/#/project/lawnews)
+
+## 같은 사건을 다룬 기사 찾기 · Grouping coverage of the same case
+
+이기진은 한 달간의 인턴십에서 기사 그룹화 개선과 React 차트 작업에 참여했습니다. 아래는 팀 시스템에서 분류 결과가 목록과 대시보드에 반영되는 경로입니다.
+
+During a one-month internship, I contributed to article grouping and React charts. The links trace those features through the team’s system, from a headline to the review screen.
+
+| 단계 · Step | 코드에서 확인할 내용 · What to inspect |
+| --- | --- |
+| [사건 매칭 · Matching](backend/analyses/tasks.py#L354) | 사건명 일치 여부, 유사도, 최근 제목의 공통 키워드를 순서대로 비교합니다. Matching starts with the case name, then checks similarity and shared headline keywords. |
+| [Django query](backend/analyses/views.py#L149-L180) → [React filters](frontend/src/pages/AnalysisList.tsx#L67-L74) | 사건별 보기에서 가장 최근에 발행된 관련 기사를 선택합니다. The grouped list keeps the latest relevant article per case and retains ungrouped articles. |
+| [Recharts](frontend/src/pages/Dashboard.tsx#L465-L506) | 적합도별 건수를 누적 막대로 표시합니다. Stacked bars show the counts in each suitability category. |
+
+**Development** · The Korean guide below documents prerequisites and setup. With a separate development environment configured, the main commands are `just setup`, `just superuser` and `just dev`. The collection and analysis pipeline uses external services. You can review the linked code without running it.
+
+---
 
 > 법률 뉴스를 자동으로 수집하고, AI(Gemini 2.5 Flash)가 소송금융 가이드라인에 따라 소송금융 투자 적합도(High/Medium/Low)를 판정하는 시스템입니다.
 > 분석 결과는 대시보드, 엑셀(.xlsx), PDF 리포트로 확인할 수 있습니다.
