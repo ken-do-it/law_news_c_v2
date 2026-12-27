@@ -1,5 +1,11 @@
 # LawNGood · 법률 뉴스 분석
 
+[![자동화 테스트](https://github.com/ken-do-it/law_news_c_v2/actions/workflows/review-tests.yml/badge.svg?branch=main)](https://github.com/ken-do-it/law_news_c_v2/actions/workflows/review-tests.yml)
+
+[실행 기록](https://github.com/ken-do-it/law_news_c_v2/actions/workflows/review-tests.yml) · [로컬 실행 방법](./TESTING.ko.md)
+
+`main`에 푸시하거나 `main` 대상 풀 리퀘스트를 열거나 갱신하면 자동 실행됩니다. 수동 실행도 가능합니다. 사건 매칭과 대표 기사 조회 9개를 메모리 SQLite에서 검증합니다. PostgreSQL과 HTTP 요청은 제외합니다.
+
 [English](./README.md) · [테스트 9개 실행](./TESTING.ko.md) · [이기진](https://github.com/ken-do-it) · [프로젝트 사례](https://kenjustdoit.com/#/project/lawnews) · [이력서](https://kenjustdoit.com/#/resume) · [kenjustdoitkr@gmail.com](mailto:kenjustdoitkr@gmail.com)
 
 **멋쟁이사자처럼 로켓단 인턴십 · 고객사 프로젝트 · 2026.02–03 (약 1개월) · 기사 그룹화와 Django API, React 분석 화면 개선에 참여**  

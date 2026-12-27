@@ -1,5 +1,11 @@
 # LawNGood · Legal News Analytics
 
+[![Review tests](https://github.com/ken-do-it/law_news_c_v2/actions/workflows/review-tests.yml/badge.svg?branch=main)](https://github.com/ken-do-it/law_news_c_v2/actions/workflows/review-tests.yml)
+
+[View runs](https://github.com/ken-do-it/law_news_c_v2/actions/workflows/review-tests.yml) · [Run locally](./TESTING.md)
+
+GitHub Actions runs this suite on pushes and pull requests to `main`, or manually. Nine tests cover case matching and article selection using in-memory SQLite. They exclude PostgreSQL and HTTP requests.
+
 [한국어](./README.ko.md) · [Run 9 tests](./TESTING.md) · [Kijin Lee](https://github.com/ken-do-it) · [Case study](https://kenjustdoit.com/en/#/project/lawnews) · [Resume](https://kenjustdoit.com/en/#/resume) · [kenjustdoitkr@gmail.com](mailto:kenjustdoitkr@gmail.com)
 
 **LikeLion Rocket Team internship · Client project · Feb–Mar 2026 (about one month) · Contributed to article grouping, the Django API and React review views**  
