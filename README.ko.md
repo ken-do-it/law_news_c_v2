@@ -17,11 +17,15 @@ Django REST Framework · React · TypeScript
 
 [대표 기사 조회](https://github.com/ken-do-it/law_news_c_v2/blob/main/backend/analyses/views.py#L149-L180) · [대표 기사 조회 · 0a74387](https://github.com/ken-do-it/law_news_c_v2/commit/0a74387a10bfcf9089a0dae094076928fbdc0996)
 
-같은 사건의 보도가 목록을 채우지 않도록 Django 서브쿼리로 발행일이 가장 최근인 관련 기사 한 건을 선택했습니다. 사건 미분류 기사는 별도로 남겼습니다.
+같은 사건을 다룬 기사들을 삭제하지 않고 목록에서만 묶었습니다. Django 서브쿼리로 사건별 최신 관련 기사 한 건을 고르고, 사건이 지정되지 않은 관련 기사는 각각 표시했습니다.
 
-[사건 매칭](https://github.com/ken-do-it/law_news_c_v2/blob/main/backend/analyses/tasks.py#L354-L448) · [제목 키워드 비교 · d6778f3](https://github.com/ken-do-it/law_news_c_v2/commit/d6778f31c8400ce834fa5bfb8239c25e05898d9c)
+30일 조건은 제목 비교에만 적용됩니다. 목록에서는 기간과 관계없이 사건별로 발행일이 가장 최근인 관련 기사를 고릅니다. 테스트에서 같은 사건의 관련 기사 두 건보다 더 최근에 나온 무관 기사는 제외됐고, 사건이 지정되지 않은 관련 기사 두 건은 각각 남았습니다. 묶음을 해제하면 이전 관련 기사도 다시 표시됐습니다. [목록 조회 테스트](https://github.com/ken-do-it/law_news_c_v2/blob/main/review-tests/test_case_review.py#L55-L63)
 
-저는 불용어 목록을 확장하고 사건명으로 매칭되지 않을 때 제목 키워드를 비교하는 단계를 추가했습니다. 비교 대상은 최근 30일 안에 발행된 기사 중 사건별 최신 한 건입니다. 공통 키워드의 최소 개수는 제 커밋에서 3개였고 이후 팀 코드에서 5개로 변경됐습니다.
+[사건 매칭](https://github.com/ken-do-it/law_news_c_v2/blob/main/backend/analyses/tasks.py#L354-L455) · [제목 키워드 비교 · d6778f3](https://github.com/ken-do-it/law_news_c_v2/commit/d6778f31c8400ce834fa5bfb8239c25e05898d9c)
+
+저는 불용어 목록을 확장하고 사건명으로 찾지 못할 때 제목 키워드를 비교하는 단계를 추가했습니다. 제 커밋에서는 공통 키워드가 최소 3개 필요했습니다. 이후 팀원이 4개, 다시 5개로 올렸습니다. 최근 30일 내 사건별 최신 기사 제목만 비교하며, 조건에 맞는 사건이 없으면 새 그룹을 만듭니다.
+
+[팀 변경 3→4](https://github.com/ken-do-it/law_news_c_v2/commit/0ed5b7a7da4e93e03ef152e27c3f8779848b8623) · [팀 변경 4→5](https://github.com/ken-do-it/law_news_c_v2/commit/773233361d9e0c25d8b3d44d8479b8025a81aac1)
 
 팀 코드에서 검토 조건이 전달되는 과정과 결과 차트를 확인할 수 있습니다. [목록 필터](https://github.com/ken-do-it/law_news_c_v2/blob/main/frontend/src/pages/AnalysisList.tsx#L67-L74) · [적합도 차트](https://github.com/ken-do-it/law_news_c_v2/blob/main/frontend/src/pages/Dashboard.tsx#L465-L506)
 

@@ -17,11 +17,15 @@ When multiple outlets covered the same case, reviewers saw repeated reports. I w
 
 [Django query](https://github.com/ken-do-it/law_news_c_v2/blob/main/backend/analyses/views.py#L149-L180) · [Representative articles · 0a74387](https://github.com/ken-do-it/law_news_c_v2/commit/0a74387a10bfcf9089a0dae094076928fbdc0996)
 
-I used a Django subquery to show the latest relevant article per case by publication date, keeping unmatched articles visible for review.
+I grouped reports in the list without deleting older articles. My Django subquery selects the latest relevant report per case and keeps relevant reports without a case visible as separate entries.
 
-[Case matching](https://github.com/ken-do-it/law_news_c_v2/blob/main/backend/analyses/tasks.py#L354-L448) · [Headline matching · d6778f3](https://github.com/ken-do-it/law_news_c_v2/commit/d6778f31c8400ce834fa5bfb8239c25e05898d9c)
+The 30-day window applies only to headline matching. The grouped list selects the latest relevant report for each case regardless of age. In the test, a newer irrelevant report did not displace the latest relevant one. Two reports without a case stayed separate. Turning grouping off brought the older relevant report back into the results. [List query test](https://github.com/ken-do-it/law_news_c_v2/blob/main/review-tests/test_case_review.py#L55-L63)
 
-I expanded the stop-word list and added a keyword check when case name matching fails. For each case, the check uses only the latest headline published in the past 30 days. The minimum was three shared keywords in my commit. It later changed to five in the team repository.
+[Case matching](https://github.com/ken-do-it/law_news_c_v2/blob/main/backend/analyses/tasks.py#L354-L455) · [Headline matching · d6778f3](https://github.com/ken-do-it/law_news_c_v2/commit/d6778f31c8400ce834fa5bfb8239c25e05898d9c)
+
+I expanded the stop-word list and added a headline check when case names did not match. My commit required at least three shared keywords. A teammate later raised the minimum to four and then five. The comparison uses the latest headline per case from the past 30 days. If no case qualifies, the service creates a new group.
+
+[Team change from 3 to 4](https://github.com/ken-do-it/law_news_c_v2/commit/0ed5b7a7da4e93e03ef152e27c3f8779848b8623) · [Team change from 4 to 5](https://github.com/ken-do-it/law_news_c_v2/commit/773233361d9e0c25d8b3d44d8479b8025a81aac1)
 
 Follow the team’s React code from review filters to the dashboard. [List filters](https://github.com/ken-do-it/law_news_c_v2/blob/main/frontend/src/pages/AnalysisList.tsx#L67-L74) · [Suitability chart](https://github.com/ken-do-it/law_news_c_v2/blob/main/frontend/src/pages/Dashboard.tsx#L465-L506)
 
